@@ -1,0 +1,17 @@
+# Parabolic Mirror Ray Bench
+
+Trace synthetic rays on a parabola and inspect how the focus changes with the reflector width and depth.
+
+[Open the browser app](https://surfingcoder.com/apps/parabolic-mirror-ray-bench/)
+
+![Browser capture of the working app](docs/demo.webp)
+
+Adjust the rim width and depth to compare broad and deep parabolic reflectors. The axes share a unit scale. The gold marker shows the focus of synthetic parallel rays. The focal guide shows the focus's distance above the vertex.
+
+## Run locally
+
+From the repository root, run `python -m http.server 8000` and open [localhost:8000](http://localhost:8000/). All inputs are processed in the browser.
+
+## Verify
+
+Run `node --test` with Node.js 22 or newer.
