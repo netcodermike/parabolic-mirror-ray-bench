@@ -23,3 +23,16 @@ test('rejects an invalid mirror and a fractional ray count', () => {
   assert.throws(() => traceMirror(0, 3, 5), RangeError);
   assert.throws(() => traceMirror(12, 3, 3.5), RangeError);
 });
+
+test('large finite dimensions produce an accurate finite focus without squaring width', () => {
+  const model = traceMirror(1e200, 1e200, 5);
+  assert.equal(model.focus, 6.25e198);
+  assert.ok(model.rays.flatMap(ray => [ray.x, ray.y, ...ray.direction]).every(Number.isFinite));
+});
+
+test('tilted incoming rays reflect through the normal with direction preserved at the vertex', () => {
+  const tilted = traceMirror(12, 3, 5, 15);
+  assert.ok(Math.abs(tilted.rays[2].direction[0] - Math.sin(Math.PI / 12)) < 1e-12);
+  assert.ok(Math.abs(tilted.rays[2].direction[1] - Math.cos(Math.PI / 12)) < 1e-12);
+  assert.ok(Math.abs(Math.hypot(...tilted.rays[0].direction) - 1) < 1e-12);
+});

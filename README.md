@@ -10,6 +10,8 @@ Adjust the rim width and depth to compare broad and deep parabolic reflectors. T
 
 ## Run locally
 
+Adjust **Incident ray tilt** to compare a parallel bundle aimed off-axis with the on-axis focal distance. The reference marker stays fixed while the reflected bundle spreads.
+
 From the repository root, run `python -m http.server 8000` and open [localhost:8000](http://localhost:8000/). All inputs are processed in the browser.
 
 ## Verify
