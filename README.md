@@ -17,3 +17,9 @@ From the repository root, run `python -m http.server 8000` and open [localhost:8
 ## Verify
 
 Run `node --test` with Node.js 22 or newer.
+
+## Explore On-axis focal distance
+
+Keep the rim width fixed. Doubling the depth halves the on-axis focal distance. Choose a row below the workspace to apply its setting to the main diagram. The chart samples Mirror depth while holding other settings fixed. The current value appears above the bars even between sampled rows. A dash indicates an unavailable result.
+
+![Interactive parameter study](docs/study.webp)
